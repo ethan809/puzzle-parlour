@@ -2,9 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ed"><title>Puzzle Parlour</title>
 <style>
 :root{--paper:#f6f4ed;--ink:#1c2520;--muted:#505a53;--line:#d9dcd0;--green:#194f3c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #147954;outline-offset:3px}header{border-bottom:1px solid var(--line)}nav,main,footer{max-width:1100px;margin:auto;padding-inline:24px}nav{display:flex;align-items:center;justify-content:space-between;min-height:70px}.logo{display:flex;align-items:center;gap:10px;font-weight:850;text-decoration:none}.logo b{background:var(--green);color:white;border-radius:10px;padding:2px 9px;font-size:22px}nav time{font-size:.82rem;color:var(--muted);font-weight:650}.hero{padding:52px 0 36px}.hero h1{font:650 clamp(3.5rem,9vw,7rem)/.93 Georgia,serif;letter-spacing:-.075em;margin:0 0 17px}.hero p,.sub{color:var(--muted);margin:0}.section{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.section h2{font-size:1rem;margin:0}.section span{font-size:.8rem;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .16s,box-shadow .16s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #24302314}.art{height:118px;background:var(--tint);display:grid;place-content:center;grid-auto-flow:column;gap:7px}.art i{font:800 23px system-ui;font-style:normal;display:grid;place-items:center;width:43px;height:43px;border-radius:9px;background:#fff9;box-shadow:0 3px #24302324;transform:rotate(-9deg)}.art i:nth-child(2n){transform:translateY(-9px) rotate(8deg)}.card-body{padding:15px 17px 16px}.card h3{font:700 1.65rem/1 Georgia,serif;margin:0 0 7px}.card p{color:var(--muted);font-size:.88rem;margin:0}.play{margin-top:13px;display:flex;justify-content:space-between;color:var(--green);font-weight:800;font-size:.82rem}footer{margin-top:34px;padding-bottom:26px;color:var(--muted);font-size:.8rem}.game{max-width:760px;margin:27px auto 0}.back{font-weight:750;font-size:.9rem;color:var(--green)}.game h1{font:700 clamp(2.5rem,7vw,4rem)/1 Georgia,serif;margin:16px 0 8px;letter-spacing:-.05em}.game-panel{margin-top:22px;padding:clamp(12px,4vw,28px);border-radius:18px;background:#fffdf8;border:1px solid var(--line)}.boards{display:flex;justify-content:center;gap:clamp(8px,4vw,28px)}.board{display:grid;gap:4px;justify-items:center;min-width:0}.row{display:grid;grid-auto-flow:column;gap:4px}.tile{display:grid;place-items:center;width:clamp(25px,6.8vw,48px);aspect-ratio:1;border-radius:6px;border:1px solid #d1d6cc;font-size:clamp(.8rem,3vw,1.3rem);font-weight:850}.exact{background:#27654a!important;color:white!important;border-color:transparent}.near{background:#f3cc60!important;color:#282315!important;border-color:transparent}.miss{background:#555f59!important;color:white!important;border-color:transparent}.keyboard{display:grid;gap:5px;justify-items:center;margin-top:14px}.keyrow{display:flex;gap:4px;justify-content:center;width:100%}.key,button.action,.choice,.word{border:0;background:#e5e9de;border-radius:7px;color:var(--ink);font-weight:750;padding:9px 12px}.key{padding:8px 2px;min-width:0;flex:0 1 40px;min-height:40px}.key.wide{flex-basis:65px;font-size:.76rem}.status{min-height:1.5em;margin:12px 0 0;color:var(--green);font-weight:700}.entry{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.entry input{flex:1;min-width:120px;padding:8px 10px;border:1px solid #aeb8ae;border-radius:8px;background:white}.action.primary{background:var(--green);color:white}.choices{display:grid;gap:8px;margin-top:14px}.choice{text-align:left}.choice:hover,.key:hover,.word:hover{filter:brightness(.94)}.word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.word{padding:13px 2px;overflow-wrap:anywhere;font-size:clamp(.7rem,2vw,1rem)}.word[aria-pressed=true]{background:var(--green);color:white}.found{background:#d8eadc;border-radius:8px;margin:7px 0;padding:7px 10px}.prompt{font:700 1.45rem Georgia,serif;margin:9px 0}.code-history{padding-left:23px}.code-history li{margin:6px 0}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}[hidden]{display:none!important}@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:470px){nav,main,footer{padding-inline:13px}.cards{gap:9px}.hero{padding:40px 0 28px}.art{height:82px;gap:4px}.art i{width:29px;height:29px;font-size:16px}.card-body{padding:10px}.card h3{font-size:1.28rem}.card p{font-size:.78rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.world-map{display:block;width:100%;height:auto;margin-top:12px;background:#e0f0f5;border-radius:12px}.geo-list{list-style:none;padding:0;margin:10px 0}.geo-list li{padding:5px 0;border-bottom:1px solid var(--line)}.heat{display:inline-block;width:12px;height:12px;border:1px solid #634c35;border-radius:50%;margin-right:8px}.card:active{transform:translateY(0)}
 </style></head><body>
 <header><nav><a href="#" class="logo"><b aria-hidden="true">✦</b> Puzzle Parlour</a><time id="date"></time></nav></header>
 <main id="main"></main><footer>Progress is saved in this browser. Daily boards change at midnight UTC.</footer>
+<script src="parlour-data.js"></script>
 <script>
 'use strict';
 const games = [
@@ -13,7 +15,9 @@ const games = [
  ['rare','Rare Answers','Find obscure answers for the lowest score.','↘ 0 1','#f5d2b0','Trivia'],
  ['groups','Common Ground','Sort sixteen words into four groups.','◆ ● ■ ▲','#eed1e4','Logic'],
  ['code','Lockpick','Crack four digits using position clues.','7 2 9','#cce4eb','Logic'],
- ['trivia','Quick Quiz','Five questions. One shot at each.','? ✓ !','#f6e6a9','Trivia']
+ ['trivia','Quick Quiz','Five questions. One shot at each.','? ✓ !','#f6e6a9','Trivia'],
+ ['geo','Globe Hunt','Find the mystery country using warmer and cooler clues.','🌍 ↗ ●','#d2e8dc','Geography'],
+ ['math','Number Stack','Combine number tiles to reach the daily target.','4 × 7','#d7e2f7','Maths']
 ];
 const answers = 'crane stand flour spice plume ocean blast green stone slate flame field bread smile train beach glaze crown think grass swift chase slice trace sheet clamp frost tower charm paint brave cloud shape grape fresh world quiet shine drift round score cream lemon mango point storm voice model sugar spoon quest fairy light dance river block track clock flash plant chair steep peach tiger shake birch maple crisp spark chest coral olive dream plain toast creek thorn pride skill frame draft swing bloom shore march spear earth sound south north ghost grain jewel shown hotel sport mouse horse party seven money phone'.toLowerCase().split(' ').filter(w=>w.length===5);
 const trivia = [
@@ -70,7 +74,7 @@ document.addEventListener('keydown',event=>{
 });
 function home(){
   const complete=games.filter(([id])=>read(id).done).length;
-  main.innerHTML='<section class="hero"><h1>Puzzle<br>Parlour.</h1><p>Daily words, trivia and logic games in one place.</p></section><div class="section"><h2>Choose a game</h2><span>'+complete+' of '+games.length+' completed today</span></div><div class="cards">'+games.map(([id,name,desc,art,tint,kind])=>'<a class="card" href="#'+id+'"><div class="art" aria-hidden="true" style="--tint:'+tint+'">'+art.split(' ').map(mark=>'<i>'+mark+'</i>').join('')+'</div><div class="card-body"><h3>'+name+'</h3><p>'+desc+'</p><div class="play"><span>'+kind+'</span><span>'+(read(id).done?'Played ✓':'Play →')+'</span></div></div></a>').join('')+'</div>';
+  main.innerHTML='<section class="hero"><h1>Puzzle<br>Parlour.</h1><p>Daily word, geography, trivia and logic games in one place.</p></section><div class="section"><h2>Choose a game</h2><span>'+complete+' of '+games.length+' completed today</span></div><div class="cards">'+games.map(([id,name,desc,art,tint,kind])=>'<a class="card" href="#'+id+'"><div class="art" aria-hidden="true" style="--tint:'+tint+'">'+art.split(' ').map(mark=>'<i>'+mark+'</i>').join('')+'</div><div class="card-body"><h3>'+name+'</h3><p>'+desc+'</p><div class="play"><span>'+kind+'</span><span>'+(read(id).done?'Played ✓':'Play →')+'</span></div></div></a>').join('')+'</div>';
 }
 function route(){
   onKey=null;
@@ -79,7 +83,7 @@ function route(){
   const [id,name,desc]=game;
   main.innerHTML='<section class="game"><a class="back" href="#">← All games</a><h1 tabindex="-1">'+name+'</h1><p class="sub">'+desc+'</p><div class="game-panel"><div id="board"></div><p class="status" id="status" role="status"></p></div></section>';
   main.querySelector('h1').focus();
-  ({five:words,double:words,rare:rareGame,groups:groupsGame,code:codeGame,trivia:quiz})[id](id,read(id));
+  ({five:words,double:words,rare:rareGame,groups:groupsGame,code:codeGame,trivia:quiz,geo:geoGame,math:mathGame})[id](id,read(id));
 }
 const board=()=>document.querySelector('#board');
 const status=message=>document.querySelector('#status').textContent=message;
@@ -131,6 +135,7 @@ function words(id,state){
     if(state.done)return;
     if(key==='Enter'||key==='↵'){
       if(typed.length!==5){draw('Enter five letters.');return;}
+      if(!guessDictionary.has(typed)&&!answers.includes(typed)){draw('That word is not in the dictionary. Try another.');return;}
       if(guesses.includes(typed)){draw('You already tried that guess.');return;}
       guesses.push(typed);
       state.guesses=guesses;
@@ -141,7 +146,7 @@ function words(id,state){
     else if(/^[a-z]$/i.test(key)&&typed.length<5){typed+=key.toLowerCase();}
     draw();
   }
-  board().querySelector('.keyboard').onclick=event=>{const key=event.target.closest('[data-key]');if(key)press(key.dataset.key);};
+  board().querySelector('.keyboard').onclick=event=>{const key=event.target.closest('[data-key]');if(key){press(key.dataset.key);if(event.detail)key.blur();}};
   onKey=event=>{
     if(!/^[a-z]$/i.test(event.key)&&!['Enter','Backspace'].includes(event.key))return;
     event.preventDefault();
@@ -279,6 +284,147 @@ function quiz(id,state){
   }
   draw();
 }
+const countryAliases = {
+  uk:'GBR', britain:'GBR', greatbritain:'GBR', usa:'USA', us:'USA', unitedstates:'USA',
+  czechrepublic:'CZE', ivorycoast:'CIV', turkey:'TUR', swaziland:'SWZ', burma:'MMR',
+  easttimor:'TLS', capeverde:'CPV', drc:'COD', drcongo:'COD', republicofthecongo:'COG',
+  northkorea:'PRK', southkorea:'KOR', vatican:'VAT', macedonia:'MKD'
+};
+function countryKey(name){
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+}
+function countryDistance(a,b){
+  const rad=Math.PI/180;
+  const hav=Math.sin((a[3]-b[3])*rad/2)**2+
+    Math.cos(a[3]*rad)*Math.cos(b[3]*rad)*Math.sin((a[2]-b[2])*rad/2)**2;
+  return Math.round(12742*Math.asin(Math.sqrt(Math.min(1,hav))));
+}
+function geoGame(id,state){
+  const byCode=new Map(countries.map(country=>[country[0],country]));
+  const target=shuffle(countries,day+251)[0];
+  const saved=state.guesses??=[];
+  const format=new Intl.NumberFormat('en-GB');
+  board().innerHTML='<p class="sub">Warmer colours mean closer. Distances use representative points inside each country.</p><canvas class="world-map" width="900" height="440" role="img" aria-label="World map showing your guesses"></canvas><form class="entry"><input aria-label="Country name" placeholder="Enter a country" list="country-list" autocomplete="off" maxlength="80" required><datalist id="country-list"></datalist><button class="action primary">Guess</button></form><p class="sub" id="geo-count"></p><ol class="geo-list"></ol><small>Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</small>';
+  const list=board().querySelector('datalist');
+  for(const [,name] of countries){
+    const option=document.createElement('option');
+    option.value=name;
+    list.append(option);
+  }
+  const canvas=board().querySelector('canvas');
+  const ctx=canvas.getContext('2d');
+  const position=(lon,lat)=>[(lon+180)*2.5,(85-lat)*2.5];
+  const color=km=>km===0?'#216b42':km<1000?'#b83c30':km<3000?'#da6532':km<6500?'#edab4f':'#f5d68e';
+  const form=board().querySelector('form');
+  const input=form.querySelector('input');
+  function draw(message=''){
+    const ranked=saved.map(code=>byCode.get(code)).filter(Boolean).map(country=>[country,countryDistance(country,target)]).sort((a,b)=>a[1]-b[1]);
+    const heats=new Map(ranked.map(([[code],distance])=>[code,color(distance)]));
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const [code,paths] of countryShapes){
+      ctx.beginPath();
+      for(const path of paths){
+        ctx.moveTo(...position(path[0],path[1]));
+        for(let i=2;i<path.length;i+=2)ctx.lineTo(...position(path[i],path[i+1]));
+        ctx.closePath();
+      }
+      ctx.fillStyle=heats.get(code)??'#dee5d8';
+      ctx.fill();
+      ctx.strokeStyle='#a3b6a6';
+      ctx.lineWidth=.7;
+      ctx.stroke();
+    }
+    for(const [[code,,lon,lat],distance] of ranked){
+      ctx.beginPath();
+      ctx.arc(...position(lon,lat),distance===0?7:4,0,Math.PI*2);
+      ctx.fillStyle=heats.get(code);
+      ctx.fill();
+      ctx.strokeStyle='#633a2d';
+      ctx.stroke();
+    }
+    const history=board().querySelector('.geo-list');
+    history.replaceChildren();
+    for(const [[code,name],distance] of ranked){
+      const item=document.createElement('li');
+      const dot=document.createElement('span');
+      dot.className='heat';
+      dot.style.background=heats.get(code);
+      item.append(dot,name+' · '+format.format(distance)+' km');
+      history.append(item);
+    }
+    board().querySelector('#geo-count').textContent=ranked.length?ranked.length+' guesses · Closest first':'Guess any country to start.';
+    form.hidden=Boolean(state.done);
+    status(state.done?'You found '+target[1]+' in '+saved.length+(saved.length===1?' guess!':' guesses!'):message);
+  }
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const key=countryKey(input.value);
+    const guess=byCode.get(countryAliases[key])??countries.find(country=>countryKey(country[1])===key);
+    if(!guess){status('Choose a country from the suggestions.');return;}
+    if(saved.includes(guess[0])){status('You already guessed that country.');return;}
+    saved.push(guess[0]);
+    state.guesses=saved;
+    state.done=guess[0]===target[0];
+    save(id,state);
+    const distance=countryDistance(guess,target);
+    input.value='';
+    draw(guess[1]+' is '+format.format(distance)+' km away.');
+    if(!state.done)input.focus();
+  };
+  draw();
+}
+function mathGame(id,state){
+  const tiles=shuffle([1,2,3,4,5,6,7,8,9,10,25,50],day+716).slice(0,6);
+  const target=(tiles[0]+tiles[1])*tiles[2]+tiles[3];
+  let stack=state.stack??[];
+  let used=state.used??[];
+  board().innerHTML='<p class="sub">Tap numbers to stack them. An operation combines the last two, in order. Each number can be used once. You can finish with numbers left over.</p><p class="prompt">Target: '+target+'</p><p id="math-stack"></p><div class="buttons" id="numbers"></div><div class="buttons" id="ops"></div>';
+  const numbers=board().querySelector('#numbers');
+  const ops=board().querySelector('#ops');
+  const actions={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'×':(a,b)=>a*b,'÷':(a,b)=>a/b};
+  function draw(message=''){
+    board().querySelector('#math-stack').textContent='Stack: '+(stack.join(' · ')||'empty');
+    numbers.querySelectorAll('button').forEach((button,i)=>button.disabled=state.done||used.includes(i));
+    ops.querySelectorAll('[data-op]').forEach(button=>button.disabled=state.done||stack.length<2);
+    ops.querySelector('#reset-math').disabled=Boolean(state.done);
+    status(state.done?'You reached '+target+'!':message);
+  }
+  function commit(){
+    state.stack=stack;
+    state.used=used;
+    state.done=stack.length===1&&stack[0]===target;
+    save(id,state);
+    draw();
+  }
+  for(const [i,value] of tiles.entries()){
+    const button=document.createElement('button');
+    button.className='action';
+    button.textContent=value;
+    button.onclick=()=>{stack.push(value);used.push(i);commit();};
+    numbers.append(button);
+  }
+  for(const [symbol,apply] of Object.entries(actions)){
+    const button=document.createElement('button');
+    button.dataset.op=symbol;
+    button.className='action primary';
+    button.textContent=symbol;
+    button.onclick=()=>{
+      const result=apply(...stack.slice(-2));
+      if(!Number.isSafeInteger(result)||result<=0){draw('Each operation must give a positive whole number.');return;}
+      stack.splice(-2,2,result);
+      commit();
+    };
+    ops.append(button);
+  }
+  const reset=document.createElement('button');
+  reset.id='reset-math';
+  reset.className='action';
+  reset.textContent='Reset';
+  reset.onclick=()=>{stack=[];used=[];commit();};
+  ops.append(reset);
+  draw();
+}
+
 window.addEventListener('hashchange',route);
 route();
 </script>
