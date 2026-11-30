@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ed"><title>Puzzle Parlour</title>
+<style>
+:root{--paper:#f6f4ed;--ink:#1c2520;--muted:#505a53;--line:#d9dcd0;--green:#194f3c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #147954;outline-offset:3px}header{border-bottom:1px solid var(--line)}nav,main,footer{max-width:1100px;margin:auto;padding-inline:24px}nav{display:flex;align-items:center;justify-content:space-between;min-height:70px}.logo{display:flex;align-items:center;gap:10px;font-weight:850;text-decoration:none}.logo b{background:var(--green);color:white;border-radius:10px;padding:2px 9px;font-size:22px}nav time{font-size:.82rem;color:var(--muted);font-weight:650}.hero{padding:52px 0 36px}.hero h1{font:650 clamp(3.5rem,9vw,7rem)/.93 Georgia,serif;letter-spacing:-.075em;margin:0 0 17px}.hero p,.sub{color:var(--muted);margin:0}.section{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.section h2{font-size:1rem;margin:0}.section span{font-size:.8rem;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .16s,box-shadow .16s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #24302314}.art{height:118px;background:var(--tint);display:grid;place-content:center;grid-auto-flow:column;gap:7px}.art i{font:800 23px system-ui;font-style:normal;display:grid;place-items:center;width:43px;height:43px;border-radius:9px;background:#fff9;box-shadow:0 3px #24302324;transform:rotate(-9deg)}.art i:nth-child(2n){transform:translateY(-9px) rotate(8deg)}.card-body{padding:15px 17px 16px}.card h3{font:700 1.65rem/1 Georgia,serif;margin:0 0 7px}.card p{color:var(--muted);font-size:.88rem;margin:0}.play{margin-top:13px;display:flex;justify-content:space-between;color:var(--green);font-weight:800;font-size:.82rem}footer{margin-top:34px;padding-bottom:26px;color:var(--muted);font-size:.8rem}.game{max-width:760px;margin:27px auto 0}.back{font-weight:750;font-size:.9rem;color:var(--green)}.game h1{font:700 clamp(2.5rem,7vw,4rem)/1 Georgia,serif;margin:16px 0 8px;letter-spacing:-.05em}.game-panel{margin-top:22px;padding:clamp(12px,4vw,28px);border-radius:18px;background:#fffdf8;border:1px solid var(--line)}.boards{display:flex;justify-content:center;gap:clamp(8px,4vw,28px)}.board{display:grid;gap:4px;justify-items:center;min-width:0}.row{display:grid;grid-auto-flow:column;gap:4px}.tile{display:grid;place-items:center;width:clamp(25px,6.8vw,48px);aspect-ratio:1;border-radius:6px;border:1px solid #d1d6cc;font-size:clamp(.8rem,3vw,1.3rem);font-weight:850}.exact{background:#27654a!important;color:white!important;border-color:transparent}.near{background:#f3cc60!important;color:#282315!important;border-color:transparent}.miss{background:#555f59!important;color:white!important;border-color:transparent}.keyboard{display:grid;gap:5px;justify-items:center;margin-top:14px}.keyrow{display:flex;gap:4px;justify-content:center;width:100%}.key,button.action,.choice,.word{border:0;background:#e5e9de;border-radius:7px;color:var(--ink);font-weight:750;padding:9px 12px}.key{padding:8px 2px;min-width:0;flex:0 1 40px;min-height:40px}.key.wide{flex-basis:65px;font-size:.76rem}.status{min-height:1.5em;margin:12px 0 0;color:var(--green);font-weight:700}.entry{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.entry input{flex:1;min-width:120px;padding:8px 10px;border:1px solid #aeb8ae;border-radius:8px;background:white}.action.primary{background:var(--green);color:white}.choices{display:grid;gap:8px;margin-top:14px}.choice{text-align:left}.choice:hover,.key:hover,.word:hover{filter:brightness(.94)}.word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.word{padding:13px 2px;overflow-wrap:anywhere;font-size:clamp(.7rem,2vw,1rem)}.word[aria-pressed=true]{background:var(--green);color:white}.found{background:#d8eadc;border-radius:8px;margin:7px 0;padding:7px 10px}.prompt{font:700 1.45rem Georgia,serif;margin:9px 0}.code-history{padding-left:23px}.code-history li{margin:6px 0}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}[hidden]{display:none!important}@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:470px){nav,main,footer{padding-inline:13px}.cards{gap:9px}.hero{padding:40px 0 28px}.art{height:82px;gap:4px}.art i{width:29px;height:29px;font-size:16px}.card-body{padding:10px}.card h3{font-size:1.28rem}.card p{font-size:.78rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><nav><a href="#" class="logo"><b aria-hidden="true">✦</b> Puzzle Parlour</a><time id="date"></time></nav></header>
+<main id="main"></main><footer>Progress is saved in this browser. Daily boards change at midnight UTC.</footer>
+<script>
+'use strict';
+const games = [
+ ['five','Five Letters','Guess a five-letter word in six tries.','W O R D','#cde5cb','Word'],
+ ['double','Double Word','Solve two words with the same guesses.','D U O','#dcd5f4','Word'],
+ ['rare','Rare Answers','Find obscure answers for the lowest score.','↘ 0 1','#f5d2b0','Trivia'],
+ ['groups','Common Ground','Sort sixteen words into four groups.','◆ ● ■ ▲','#eed1e4','Logic'],
+ ['code','Lockpick','Crack four digits using position clues.','7 2 9','#cce4eb','Logic'],
+ ['trivia','Quick Quiz','Five questions. One shot at each.','? ✓ !','#f6e6a9','Trivia']
+];
+const answers = 'crane stand flour spice plume ocean blast green stone slate flame field bread smile train beach glaze crown think grass swift chase slice trace sheet clamp frost tower charm paint brave cloud shape grape fresh world quiet shine drift round score cream lemon mango point storm voice model sugar spoon quest fairy light dance river block track clock flash plant chair steep peach tiger shake birch maple crisp spark chest coral olive dream plain toast creek thorn pride skill frame draft swing bloom shore march spear earth sound south north ghost grain jewel shown hotel sport mouse horse party seven money phone'.toLowerCase().split(' ').filter(w=>w.length===5);
+const trivia = [
+ ['Which planet is nearest the Sun?','Mercury','Venus','Earth','Mars'],['What is the capital of Portugal?','Lisbon','Porto','Madrid','Rome'],['How many legs does a spider have?','Eight','Six','Ten','Twelve'],['What is the chemical symbol for gold?','Au','Ag','Fe','Pb'],['What is the largest ocean?','Pacific','Indian','Atlantic','Arctic'],['Which instrument has black and white keys?','Piano','Violin','Trumpet','Flute'],['What is the smallest prime number?','2','1','3','5'],['What is the capital of Norway?','Oslo','Bergen','Helsinki','Stockholm'],['Which gas do plants absorb for photosynthesis?','Carbon dioxide','Helium','Hydrogen','Neon'],['Which country is home to Kyoto?','Japan','China','Thailand','South Korea'],['What is the square root of 81?','9','8','7','6'],['Which animal is a mammal?','Dolphin','Shark','Tuna','Octopus'],['What is the freezing point of water in Celsius?','0','10','32','100'],['How many players start for a football team?','11','9','10','12'],['What is the currency of Japan?','Yen','Won','Peso','Euro']
+];
+const rare = [
+ ['Name a planet in our solar system.', 'earth:90 mars:75 jupiter:66 saturn:55 venus:45 neptune:20 mercury:15 uranus:8'],
+ ['Name a Scottish city.', 'edinburgh:92 glasgow:88 aberdeen:56 dundee:43 inverness:29 stirling:23 perth:12 dunfermline:5'],
+ ['Name one of the seven SI base units.', 'metre:79 kilogram:71 second:59 ampere:43 kelvin:27 mole:15 candela:4'],
+ ['Name a country that borders Germany.', 'france:85 poland:73 austria:65 netherlands:54 switzerland:46 belgium:35 denmark:24 czechia:15 luxembourg:6'],
+ ['Name a permanent member of the UN Security Council.', 'united_states:75 china:68 russia:57 united_kingdom:40 france:16'],
+ ['Name a standard chess piece type.', 'king:80 queen:71 pawn:58 knight:39 rook:22 bishop:15'],
+ ['Name a vowel in the English alphabet.', 'a:82 e:65 i:53 o:34 u:12'],
+ ['Name a traditional Olympic fencing weapon.', 'sabre:79 foil:45 epee:12'],
+ ['Name one of the Great Lakes of North America.', 'superior:75 michigan:61 ontario:46 erie:30 huron:12'],
+ ['Name a blood type in the ABO system, without the plus or minus.', 'o:79 a:63 b:44 ab:21'],
+ ['Name a standard suit in a deck of cards.', 'hearts:86 spades:61 diamonds:35 clubs:17'],
+ ['Name a month with exactly 30 days.', 'april:73 june:56 september:36 november:15']
+];
+const sets = [
+ [['Baking ingredients','Flour','Yeast','Butter','Sugar'],['Parts of a boat','Bow','Stern','Mast','Keel'],['Rainy weather','Drizzle','Shower','Downpour','Sleet'],['String instruments','Harp','Violin','Cello','Banjo']],
+ [['Football positions','Keeper','Defender','Midfielder','Striker'],['Greek letters','Alpha','Beta','Delta','Omega'],['Mountain terms','Peak','Ridge','Summit','Pass'],['Desk supplies','Stapler','Tape','Ruler','Pen']],
+ [['Berries','Blueberry','Raspberry','Cranberry','Gooseberry'],['Tools','Hammer','Chisel','Wrench','Saw'],['Apparel','Scarf','Coat','Socks','Gloves'],['Trees','Oak','Birch','Willow','Elm']],
+ [['Elements','Copper','Gold','Silver','Iron'],['Shoe parts','Heel','Sole','Tongue','Lace'],['Breakfast drinks','Coffee','Tea','Juice','Milk'],['Ways to move quietly','Creep','Sneak','Prowl','Tiptoe']]
+];
+const main = document.querySelector('#main');
+const today = new Date().toISOString().slice(0,10);
+const day = Date.parse(today)/86400000;
+document.querySelector('#date').dateTime=today;
+document.querySelector('#date').textContent=new Date(today+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const session = {};
+function read(id){
+  try { return session[id] ?? JSON.parse(localStorage.getItem('parlour:'+today+':'+id)) ?? {}; }
+  catch { return session[id] ?? {}; }
+}
+function save(id,state){
+  session[id]=state;
+  try { localStorage.setItem('parlour:'+today+':'+id,JSON.stringify(state)); } catch {}
+}
+function shuffle(list, seed){
+  const items=[...list];
+  for(let i=items.length-1;i>0;i--){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const j=seed%(i+1);
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+let onKey=null;
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input,textarea'))return;
+  if(event.key==='Enter' && event.target.closest('a,button'))return;
+  onKey?.(event);
+});
+function home(){
+  const complete=games.filter(([id])=>read(id).done).length;
+  main.innerHTML='<section class="hero"><h1>Puzzle<br>Parlour.</h1><p>Daily words, trivia and logic games in one place.</p></section><div class="section"><h2>Choose a game</h2><span>'+complete+' of '+games.length+' completed today</span></div><div class="cards">'+games.map(([id,name,desc,art,tint,kind])=>'<a class="card" href="#'+id+'"><div class="art" aria-hidden="true" style="--tint:'+tint+'">'+art.split(' ').map(mark=>'<i>'+mark+'</i>').join('')+'</div><div class="card-body"><h3>'+name+'</h3><p>'+desc+'</p><div class="play"><span>'+kind+'</span><span>'+(read(id).done?'Played ✓':'Play →')+'</span></div></div></a>').join('')+'</div>';
+}
+function route(){
+  onKey=null;
+  const game=games.find(([id])=>location.hash==='#'+id);
+  if(!game){home();return;}
+  const [id,name,desc]=game;
+  main.innerHTML='<section class="game"><a class="back" href="#">← All games</a><h1 tabindex="-1">'+name+'</h1><p class="sub">'+desc+'</p><div class="game-panel"><div id="board"></div><p class="status" id="status" role="status"></p></div></section>';
+  main.querySelector('h1').focus();
+  ({five:words,double:words,rare:rareGame,groups:groupsGame,code:codeGame,trivia:quiz})[id](id,read(id));
+}
+const board=()=>document.querySelector('#board');
+const status=message=>document.querySelector('#status').textContent=message;
+function matches(guess, answer){
+  const unused=[...answer];
+  const marks=[...guess].map((letter,i)=>{
+    if(letter!==answer[i])return 'miss';
+    unused[i]=null;
+    return 'exact';
+  });
+  return marks.map((mark,i)=>{
+    if(mark==='exact')return mark;
+    const index=unused.indexOf(guess[i]);
+    if(index===-1)return mark;
+    unused[index]=null;
+    return 'near';
+  });
+}
+function words(id,state){
+  const double=id==='double';
+  const targets=(double?[17,53]:[0]).map(offset=>answers[(day+offset)%answers.length]);
+  const limit=double?7:6;
+  const guesses=state.guesses??=[];
+  let typed='';
+  board().innerHTML='<p class="sub" style="margin-bottom:12px">Green: correct spot · Yellow: wrong spot · Grey: absent</p><div class="boards"></div><div class="keyboard">'+['QWERTYUIOP','ASDFGHJKL','↵ZXCVBNM⌫'].map(row=>'<div class="keyrow">'+[...row].map(letter=>'<button class="key '+('↵⌫'.includes(letter)?'wide':'')+'" data-key="'+letter+'" aria-label="'+({ '↵':'Enter','⌫':'Backspace'}[letter]??letter)+'">'+letter+'</button>').join('')+'</div>').join('')+'</div>';
+  const grid=board().querySelector('.boards');
+  function draw(message=''){
+    grid.innerHTML=targets.map((target,n)=>{
+      const solved=guesses.indexOf(target);
+      return '<div class="board" aria-label="Word '+(n+1)+'">'+Array.from({length:limit},(_,row)=>{
+        const guess=solved!==-1&&row>solved?'':guesses[row];
+        const marks=guess?matches(guess,target):[];
+        const letters=guess??(row===guesses.length&&!state.done&&solved===-1?typed:'');
+        return '<div class="row">'+Array.from({length:5},(_,col)=>'<span class="tile '+(marks[col]??'')+'" aria-label="'+(letters[col]??'empty')+' '+(marks[col]??'')+'">'+(letters[col]?.toUpperCase()??'')+'</span>').join('')+'</div>';
+      }).join('')+'</div>';
+    }).join('');
+    board().querySelectorAll('.key').forEach(key=>{
+      key.disabled=Boolean(state.done);
+      key.classList.remove('exact','near','miss');
+      if(double)return;
+      const letter=key.dataset.key.toLowerCase();
+      const marks=guesses.flatMap(guess=>matches(guess,targets[0]).filter((_,i)=>guess[i]===letter));
+      const best=['exact','near','miss'].find(mark=>marks.includes(mark));
+      if(best)key.classList.add(best);
+    });
+    status(state.done?(targets.every(target=>guesses.includes(target))?'Solved in '+guesses.length+'!':'The '+(double?'words were ':'word was ')+targets.join(' and ').toUpperCase()+'.'):message);
+  }
+  function press(key){
+    if(state.done)return;
+    if(key==='Enter'||key==='↵'){
+      if(typed.length!==5){draw('Enter five letters.');return;}
+      if(guesses.includes(typed)){draw('You already tried that guess.');return;}
+      guesses.push(typed);
+      state.guesses=guesses;
+      state.done=targets.every(target=>guesses.includes(target))||guesses.length===limit;
+      typed='';
+      save(id,state);
+    }else if(key==='Backspace'||key==='⌫'){typed=typed.slice(0,-1);}
+    else if(/^[a-z]$/i.test(key)&&typed.length<5){typed+=key.toLowerCase();}
+    draw();
+  }
+  board().querySelector('.keyboard').onclick=event=>{const key=event.target.closest('[data-key]');if(key)press(key.dataset.key);};
+  onKey=event=>{
+    if(!/^[a-z]$/i.test(event.key)&&!['Enter','Backspace'].includes(event.key))return;
+    event.preventDefault();
+    press(event.key);
+  };
+  draw();
+}
+function rareGame(id,state){
+  const rounds=shuffle(rare,day).slice(0,7);
+  state.results??=[];
+  const total=()=>state.results.reduce((sum,score)=>sum+score,0);
+  const normalize=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,'').trim().replace(/\s+/g,' ');
+  const aliases={'great britain':'united kingdom','uk':'united kingdom','us':'united states','usa':'united states','czech republic':'czechia','meter':'metre','saber':'sabre','lake superior':'superior','lake michigan':'michigan','lake ontario':'ontario','lake erie':'erie','lake huron':'huron'};
+  function draw(message=''){
+    const number=state.results.length;
+    if(state.done){
+      board().innerHTML='<p class="prompt">Final score: '+total()+'</p><p>Round scores: '+state.results.join(' · ')+'. Lower is better.</p>';
+      status(message);
+      return;
+    }
+    const [question,bank]=rounds[number];
+    const scores=new Map(bank.split(' ').map(entry=>{const [answer,score]=entry.split(':');return [answer.replaceAll('_',' '),Number(score)];}));
+    board().innerHTML='<p class="sub">Round '+(number+1)+' / 7 · Score '+total()+' · Lower is better</p><p class="prompt" id="question">'+question+'</p><form class="entry"><input aria-labelledby="question" autocomplete="off" maxlength="60" required><button class="action primary">Submit</button><button type="button" class="action" id="skip">Pass (+100)</button></form><p class="sub">Rarity points use a fixed scale for each prompt.</p>';
+    const input=board().querySelector('input');
+    function advance(score,label){
+      state.results.push(score);
+      state.done=state.results.length===rounds.length;
+      save(id,state);
+      draw(label);
+      board().querySelector('input')?.focus();
+    }
+    board().querySelector('form').onsubmit=event=>{
+      event.preventDefault();
+      const answer=normalize(input.value);
+      const score=scores.get(aliases[answer]??answer);
+      if(score===undefined){status('That answer is outside this round’s answer list. Try again or pass.');return;}
+      advance(score,'Accepted · +'+score+' points');
+    };
+    board().querySelector('#skip').onclick=()=>advance(100,'Passed · +100 points');
+    status(message);
+  }
+  draw();
+}
+function groupsGame(id,state){
+  const groups=sets[day%sets.length];
+  const order=shuffle(groups.flatMap(group=>group.slice(1)),day);
+  const selected=new Set();
+  state.found??=[];
+  state.misses??=0;
+  function draw(message=''){
+    const remaining=order.filter(word=>!state.found.some(i=>groups[i].includes(word)));
+    board().innerHTML='<p class="sub">Select four that belong together. '+(4-state.misses)+' mistakes left.</p>'+state.found.map(i=>'<div class="found"><strong>'+groups[i][0]+'</strong> · '+groups[i].slice(1).join(', ')+'</div>').join('')+(state.done?groups.filter((_,i)=>!state.found.includes(i)).map(g=>'<div class="found"><strong>'+g[0]+'</strong> · '+g.slice(1).join(', ')+'</div>').join(''):'<div class="word-grid">'+remaining.map(word=>'<button class="word" aria-pressed="'+selected.has(word)+'">'+word+'</button>').join('')+'</div><div class="buttons"><button class="action primary" id="check" '+(selected.size!==4?'disabled':'')+'>Check group</button><button class="action" id="clear">Clear</button></div>');
+    status(state.done?(state.found.length===4?'All four groups solved!':'Out of tries. Answers revealed.'):message);
+    if(state.done)return;
+    board().querySelectorAll('.word').forEach(button=>button.onclick=()=>{
+      const word=button.textContent;
+      if(selected.has(word))selected.delete(word);
+      else if(selected.size<4)selected.add(word);
+      else {status('Clear a word before picking another.');return;}
+      draw();
+      [...board().querySelectorAll('.word')].find(b=>b.textContent===word)?.focus();
+    });
+    board().querySelector('#clear').onclick=()=>{selected.clear();draw();board().querySelector('.word')?.focus();};
+    board().querySelector('#check').onclick=()=>{
+      const count=groups.map(group=>group.slice(1).filter(word=>selected.has(word)).length);
+      const index=count.indexOf(4);
+      if(index!==-1){state.found.push(index);selected.clear();}
+      else state.misses++;
+      state.done=state.found.length===4||state.misses===4;
+      save(id,state);
+      draw(index!==-1?'Group solved.':count.includes(3)?'One word away.':'Those words belong to different groups.');
+    };
+  }
+  draw();
+}
+function codeGame(id,state){
+  const target=shuffle('0123456789',day+81).slice(0,4).join('');
+  state.guesses??=[];
+  function draw(){
+    board().innerHTML='<p class="sub">Use four different digits. You have eight attempts.</p><ol class="code-history">'+state.guesses.map(guess=>{
+      const marks=matches(guess,target);
+      return '<li><strong>'+guess+'</strong> · '+marks.filter(m=>m==='exact').length+' in place · '+marks.filter(m=>m==='near').length+' misplaced</li>';
+    }).join('')+'</ol>'+(state.done?'':'<form class="entry"><input aria-label="Four digits" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"><button class="action primary">Try code</button></form>');
+    status(state.done?(state.guesses.includes(target)?'Lock opened!':'The code was '+target+'.'):'');
+    if(state.done)return;
+    board().querySelector('form').onsubmit=event=>{
+      event.preventDefault();
+      const guess=board().querySelector('input').value;
+      if(new Set(guess).size!==4){status('Use four different digits.');return;}
+      if(state.guesses.includes(guess)){status('You already tried that code.');return;}
+      state.guesses.push(guess);
+      state.done=guess===target||state.guesses.length===8;
+      save(id,state);
+      draw();
+      board().querySelector('input')?.focus();
+    };
+  }
+  draw();
+}
+function quiz(id,state){
+  const questions=shuffle(trivia,day+19).slice(0,5);
+  state.outcomes??=[];
+  function draw(){
+    const round=state.pending?state.outcomes.length-1:state.outcomes.length;
+    const score=state.outcomes.filter(Boolean).length;
+    if(state.done){board().innerHTML='<p class="prompt">You got '+score+' out of 5.</p>';return;}
+    const [question,...options]=questions[round];
+    board().innerHTML='<p class="sub">Question '+(round+1)+' / 5 · '+score+' correct</p><p class="prompt">'+question+'</p><div class="choices"></div><div class="buttons" '+(state.pending?'':'hidden')+'><button class="action primary" id="next">'+(round===4?'See result':'Next question')+'</button></div>';
+    shuffle(options,day+round*131).forEach(option=>{
+      const button=document.createElement('button');
+      button.className='choice';
+      button.textContent=option;
+      if(state.pending){
+        button.disabled=true;
+        if(option===options[0])button.classList.add('exact');
+        else if(option===state.pending)button.classList.add('miss');
+      }
+      button.onclick=()=>{
+        state.pending=option;
+        state.outcomes.push(option===options[0]);
+        save(id,state);
+        draw();
+        board().querySelector('#next').focus();
+      };
+      board().querySelector('.choices').append(button);
+    });
+    status(state.pending?(state.outcomes.at(-1)?'Correct!':'Answer: '+options[0]+'.'):'');
+    board().querySelector('#next').onclick=()=>{
+      state.pending=null;
+      state.done=state.outcomes.length===5;
+      save(id,state);
+      draw();
+      board().querySelector('.choice')?.focus();
+    };
+  }
+  draw();
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body></html>
